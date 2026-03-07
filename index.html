@@ -11,15 +11,41 @@
 <body>
 <div class="page">
 
+<!-- ── Top bar ── -->
+<div class="nav-bar">
+  <button class="hamburger" id="menuToggle" aria-label="Open navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="nav-current" id="navCurrent"><span class="nav-cur-icon">🌿</span>Theme I — Chill Building &amp; Management</span>
+</div>
+
+<!-- ── Sidebar overlay ── -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ── Sidebar ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <span class="sidebar-title">◆ Compendium</span>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation">✕</button>
+  </div>
+
+  <div class="sidebar-section">Themes</div>
+  <button class="tab-btn tab-t1 active" data-panel="p1" data-icon="🌿" data-label="Theme I — Chill Building & Management"><span class="ti">🌿</span>Chill Building</button>
+  <button class="tab-btn tab-t2" data-panel="p2" data-icon="⚔️" data-label="Theme II — Medieval Fantasy"><span class="ti">⚔️</span>Medieval Fantasy</button>
+  <button class="tab-btn tab-t3" data-panel="p3" data-icon="☢️" data-label="Theme III — Post-Apocalyptic"><span class="ti">☢️</span>Post-Apocalyptic</button>
+  <button class="tab-btn tab-t4" data-panel="p4" data-icon="🚀" data-label="Theme IV — Stellar Ambitions"><span class="ti">🚀</span>Stellar Ambitions</button>
+  <button class="tab-btn tab-t5" data-panel="p5" data-icon="👁️" data-label="Theme V — Horror"><span class="ti">👁️</span>Horror</button>
+  <button class="tab-btn tab-t6" data-panel="p6" data-icon="⚙️" data-label="Theme VI — Industrial"><span class="ti">⚙️</span>Industrial</button>
+
+  <div class="sidebar-section">Reference</div>
+  <button class="tab-btn tab-t7" data-panel="p7" data-icon="◈" data-label="Summary"><span class="ti">◈</span>Summary</button>
+  <button class="tab-btn tab-t7" data-panel="p8" data-icon="◈" data-label="Reference"><span class="ti">◈</span>Reference</button>
+  <button class="tab-btn tab-t7" data-panel="p9" data-icon="◈" data-label="Top Picks"><span class="ti">◈</span>Top Picks</button>
+</nav>
+
 <header>
-  <div class="eyebrow">Campaign Planning Document · Complete Edition</div>
   <h1>RimWorld Playthrough Compendium</h1>
-  <p>Nineteen campaigns. Six themes. Every victory condition. The story is the real win condition.</p>
-  <div class="section-label">The Campaigns</div>
 </header>
-
-<div class="tab-bar"><button class="tab-btn tab-t1 active" data-panel="p1"><span class="ti">🌿</span>Chill</button><button class="tab-btn tab-t2" data-panel="p2"><span class="ti">⚔️</span>Medieval</button><button class="tab-btn tab-t3" data-panel="p3"><span class="ti">☢️</span>Post-Apoc</button><button class="tab-btn tab-t4" data-panel="p4"><span class="ti">🚀</span>Stellar</button><button class="tab-btn tab-t5" data-panel="p5"><span class="ti">👁️</span>Horror</button><button class="tab-btn tab-t6" data-panel="p6"><span class="ti">⚙️</span>Industrial</button><div class="tab-sep"></div><button class="tab-btn tab-t7" data-panel="p7"><span class="ti">◈</span>Summary</button><button class="tab-btn tab-t7" data-panel="p8"><span class="ti">◈</span>Reference</button><button class="tab-btn tab-t7" data-panel="p9"><span class="ti">◈</span>Top Picks</button></div>
-
 <div>
 
   <div class="tab-panel active" id="p1">
@@ -31,9 +57,9 @@
     <div class="th-desc">Three campaigns about building something beautiful — from heartfelt to quietly sinister.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-01').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(104,196,120,.5);color:#68c478"><span>🌾</span>Bio Farm</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-02').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(40,184,152,.5);color:#28b898"><span>🌴</span>Shores</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-03').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(88,136,168,.5);color:#5888a8"><span>🏥</span>Hospital</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-01')" style="border-color:rgba(104,196,120,.5);color:#68c478"><span>🌾</span>Bio Farm</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-02')" style="border-color:rgba(40,184,152,.5);color:#28b898"><span>🌴</span>Shores</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-03')" style="border-color:rgba(88,136,168,.5);color:#5888a8"><span>🏥</span>Hospital</button>
   </div>
 </div>
 
@@ -43,8 +69,8 @@
     <div class="card-emoji">🌾</div>
     <div class="card-title-block">
       <div class="card-number">Campaign 01</div>
-      <div class="card-title">Family Bio Farm</div>
-      <div class="card-subtitle">A retired exec, a patch of good soil, and the belief that something honest can still be built</div>
+      <div class="card-title">Green Acre Farms</div>
+      <div class="card-subtitle">Good soil, honest work, and the stubbornness to build something that can't be bought.</div>
     </div>
     <div class="card-stats">
       <div class="stat-block"><span class="stat-label">Difficulty</span><div class="stat-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div></div>
@@ -56,46 +82,49 @@
   <div class="card-meta">
     <span class="align-badge align-good">✦ Good</span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Faction <strong>Green Acre Co.</strong></span>
+    <span class="meta-item">Faction <strong>Green Acre Farming Company</strong></span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Party <strong>Elliot Marsh · Dr. Yuki Tanaka · Mae Holloway</strong></span>
+    <span class="meta-item">Party <strong>Elliott Green · Mark Dwane · Shelly Dakota</strong></span>
   </div>
   <div class="card-desc">
     <h3>Description</h3>
-    <div class="desc-summary">A glitterworld businessman retires to a frontier planet to build the galaxy's most beloved farm brand. Crops, animals, good food, honest work. The simplest dream on the rim.</div>
+    <div class="desc-summary">Three people who've had enough of institutions land on a fertile frontier valley and build the rim's most beloved farm brand from scratch. Crops, animals, good food, honest work. The simplest dream on the rim.</div>
     <div class="desc-section">
       <span class="desc-label">Situation</span>
-      <p>Elliot Marsh spent thirty-seven years climbing the corporate ladder at a glitterworld agri-conglomerate. On his fifty-fifth birthday he resigned, liquidated his shares, and bought a transport. He found two people who'd had enough of institutions: a botanist fired for publishing against agri-corp monopolies, and a third-generation rancher. They landed on the most fertile valley they could find. The plan is simple: grow real food, raise healthy animals, sell excellent products under a name that means something.</p>
+      <p>Elliott Green spent twenty years managing logistics for a glitterworld agri-conglomerate. He knew exactly how the food got made — and exactly what corners got cut. On his retirement he bought a transport, found two people who shared his convictions, and landed on the most fertile valley he could afford. Shelly Dakota, fired from a research institute for publishing against industrial farming practices. Mark Dwane, third-generation rancher who walked off a corporate contract the day they made him sign a welfare waiver for the livestock.</p>
+      <p>The plan is simple: grow real food, raise healthy animals, sell excellent products under a name that means something. Green Acre Farming Company is two weeks old and already profitable on eggs alone.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Goal &amp; Driving Force</span>
-      <p>Build Green Acre Co. into the most respected farm brand on the rim. Produce, eggs, meat, wool — all grown and raised with genuine care. The goal is not survival. It is legacy. Elliot's need to build something real after a career building nothing. Yuki's need to prove organic farming is viable. Mae just wants the animals healthy and the soil good.</p>
+      <p>Build Green Acre into the most respected farm brand on the rim. Crops, animals, wool, eggs, prepared food — all produced with genuine care and sold under a name that earns trust. The goal is not survival. It is legacy. Elliott's need to build something real after a career building nothing that mattered. Shelly's need to prove that organic, sustainable farming is commercially viable. Mark just wants the animals healthy, the soil good, and nobody telling him to cut corners.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Terrain &amp; Ideology</span>
-      <p>Temperate fertile lowland with a river for irrigation and gentle hills for pasture. Feels open and inviting — because that's the brand. Ideology: Naturalism. Nature is sacred, animal care is a moral obligation, no drug production, no slavery. The farm hands who join later do so because the farm is genuinely well-run and the people in charge are genuinely decent.</p>
+      <p>Temperate fertile lowland, river for irrigation, gentle hills for pasture. Feels open and welcoming — because that is the brand. Ideology: Naturalism. Nature is sacred, animal welfare is a moral obligation, no drug production, no industrial shortcuts. The farmhands who join later do so because the company is genuinely well-run and the people running it are genuinely decent. Green Acre does not need to advertise. The food speaks for itself.</p>
     </div>
     <div class="twist-box">
-      <strong>The Twist — Corporate Sabotage</strong>
-      Mid-campaign, Elliot's former employer identifies Green Acre as a market disruptor. They offer to buy first. When refused, they send professionals: night fires in the north field, poisoned water troughs, intercepted caravans. The combat in this campaign is rare and deeply personal — you aren't fighting strangers. You're fighting your old life, which has come to take back what it thinks it owns.
+      <strong>Optional Twist — The MegaFoods Problem</strong>
+      Mid-campaign, a corporation called MegaFoods identifies Green Acre as a market disruptor eating into their regional share. They send a well-dressed representative first. The offer is generous — suspiciously so. Elliott declines. The rep leaves less politely than they arrived.
+      <br><br>
+      What follows is a campaign within the campaign. MegaFoods bribes local gangs to do their dirty work: night fires in the north fields, poisoned water troughs, intercepted trade caravans, arsonists at the barn. How you respond is the heart of the campaign. <em>Do you defend quietly, keeping guests and trade partners unaware? Do you go public and turn it into a scandal that costs MegaFoods more than the farm was worth? Do you find the representative and make a counter-offer they can't refuse? Or do you simply outlast them — repair, rebuild, and make the farm too big to threaten?</em> There is no wrong answer. Each path ends differently.
     </div>
     <div class="desc-section">
       <span class="desc-label">Starting Party</span>
       <div class="party-grid">
         <div class="party-member">
-          <div class="party-name">Elliot Marsh</div>
-          <div class="party-role">Founder · Social / Cooking</div>
-          <div class="party-note">Former CEO. Still the best negotiator on the planet. Learning to grow things. Humbled by it.</div>
+          <div class="party-name">Elliott Green</div>
+          <div class="party-role">Founder · Social / Intellectual</div>
+          <div class="party-note">Twenty years of corporate logistics, quit on principle. Still the best negotiator on the planet. Learning to grow things. Quietly humbled by it every single day.</div>
         </div>
         <div class="party-member">
-          <div class="party-name">Dr. Yuki Tanaka</div>
-          <div class="party-role">Botanist · Plants / Intellectual</div>
-          <div class="party-note">Fired for telling the truth. Growing the best crops in the sector to prove a point. Furious, productive.</div>
-        </div>
-        <div class="party-member">
-          <div class="party-name">Mae Holloway</div>
+          <div class="party-name">Mark Dwane</div>
           <div class="party-role">Rancher · Animals / Construction</div>
-          <div class="party-note">Third-generation frontier rancher. Knows animals better than people. Strongly prefers it this way.</div>
+          <div class="party-note">Third-generation frontier rancher. Knows animals better than people and strongly prefers it that way. Builds everything by hand. Has opinions about fencing that approach philosophy.</div>
+        </div>
+        <div class="party-member">
+          <div class="party-name">Shelly Dakota</div>
+          <div class="party-role">Botanist · Plants / Cooking</div>
+          <div class="party-note">Fired for telling the truth in a published paper. Growing the best crops in the sector to prove a point she has been making for fifteen years. Furious and very, very productive.</div>
         </div>
       </div>
     </div>
@@ -103,32 +132,32 @@
   <div class="card-timeline">
     <h3>Campaign Arc</h3>
     <ul class="timeline-list">
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Breaking Ground</span><span class="arc-body">Clear land, plant first fields, build the barn. Mae tames the first animal. Elliot sets up a market stall. First traders arrive within a week. Word starts to spread.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Brand Takes Shape</span><span class="arc-body">Green Acre produce starts reaching faction settlements. The local tribe sends a standing order for eggs. Revenue begins to make sense.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Offer</span><span class="arc-body">A well-dressed representative arrives from the megacorp. They admire the farm. They make an offer. Elliot declines. The rep leaves less politely than they arrived.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Sabotage</span><span class="arc-body">Night fire in the northern field. Poisoned water trough. Intercepted caravan. Mae handles the operatives quietly. No guests are alarmed.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Legacy</span><span class="arc-body">The farm survives. The megacorp withdraws — bad press, no acquisition, cost too high. Green Acre Co. continues. A second-generation farmer is born on the land.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>Breaking Ground</span><span class="arc-body">Land cleared, first fields planted, barn built. Mark bonds with the first two animals inside a week. Shelly's initial crop rotation is already more efficient than anything she designed at the institute. Elliott sets up a roadside market stall. The first traders arrive and actually stop.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Brand Takes Shape</span><span class="arc-body">Green Acre produce reaches the nearest faction settlement. A standing order comes in for eggs. A second for wool. Revenue starts making sense — not just surviving, but building. The name is starting to mean something in the region.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Offer</span><span class="arc-body">A MegaFoods representative arrives in a clean coat. Admires the farm with professional warmth. Makes a number that would solve every problem Elliott has for the next decade. Elliott says no. The representative leaves a different person than they arrived. The farm goes on alert that night.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>Fire Season</span><span class="arc-body">The north field burns on a clear night. The water trough is fouled. A caravan carrying Green Acre goods is hit on the road. Mark handles the first two quietly. Elliott handles the third personally. The question of how to respond to the next one becomes the farm's defining decision.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Legacy</span><span class="arc-body">MegaFoods withdraws — bad press, failed acquisition, cost exceeding benefit. Green Acre Farming Company continues. Elliott files the paperwork for a permanent trade charter. Shelly's soil report is submitted to three separate agricultural journals. Mark names the newest calf after nobody in particular.</span></li>
     </ul>
   </div>
   <div class="victory-section">
     <div class="vs-label">Victory Conditions</div>
     <div class="vtier-row">
       <div class="vtier">
-        <div class="vtier-tier">I · Small Victory</div>
-        <p class="vtier-text">First full grow-and-sell cycle complete. 5,000 silver in food sales. All three founders alive. The brand exists and is profitable.</p>
+        <div class="vtier-tier">I · Milestone — First Harvest</div>
+        <p class="vtier-text">Sell 5,000 silver worth of farm products. All three founders alive, the brand name established, and at least one standing trade order in place. Green Acre is real and it is profitable.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">II · Medium Victory</div>
-        <p class="vtier-text">30 colonists, all farm roles filled. 30,000 silver cumulative. Sabotage campaign repelled. Green Acre is a recognised regional brand.</p>
+        <div class="vtier-tier">II · Milestone — Regional Name</div>
+        <p class="vtier-text">Sell 30,000 silver in cumulative farm revenue across both crops and livestock products. MegaFoods' sabotage campaign weathered. Green Acre recognised as the regional farm of choice by at least two factions.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">III · Long Victory</div>
-        <p class="vtier-text">Permanent trade routes with 3+ major factions. 100,000 silver total. The megacorp has withdrawn. Green Acre is known across the rim.</p>
+        <div class="vtier-tier">III · Milestone — Push Them Out</div>
+        <p class="vtier-text">Sell 100,000 silver total. MegaFoods permanently withdrawn from the region. Permanent trade routes with three or more factions. Green Acre is the dominant agricultural brand on this side of the rim.</p>
       </div>
     </div>
     <div class="vtier vtier-ult">
-      <div class="vtier-tier">★ · Ultimate — The Legacy</div>
-      <p class="vtier-text">A Biotech-born child of the founders has grown up and taken over day-to-day operations. 200,000 silver cumulative. Elliot retires to the farmhouse porch. Yuki's papers on organic agri-economics are published sector-wide. The megacorp stock has not recovered. The farm feeds three hundred people a season. Everything is good. It is genuinely, entirely good.</p>
+      <div class="vtier-tier">★ · Victory — The Green Acre Legacy</div>
+      <p class="vtier-text">Sell 250,000 silver in farm products. Research every available farming technology. All three founders still working the land — or retired to the farmhouse porch, watching someone they trained run the operation they built. A second-generation Green Acre farmer is working the fields. Shelly's paper on sustainable rim-side agriculture has been published. MegaFoods' regional stock has not recovered. The farm feeds several hundred people a season. Everything is genuinely, entirely good.</p>
     </div>
   </div>
   <div class="card-mods">
@@ -158,7 +187,7 @@
     <div class="card-title-block">
       <div class="card-number">Campaign 02</div>
       <div class="card-title">Paradise Shores</div>
-      <div class="card-subtitle">A luxury resort and living zoo on a tropical island — where trouble is always a tribe away</div>
+      <div class="card-subtitle">A Tropical Island. A Luxury Resort. An Oasis in the wasteland — and a secret that only your most trusted staff can ever know.</div>
     </div>
     <div class="card-stats">
       <div class="stat-block"><span class="stat-label">Difficulty</span><div class="stat-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div></div>
@@ -170,46 +199,48 @@
   <div class="card-meta">
     <span class="align-badge align-neutral">◆ Neutral</span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Faction <strong>Paradise Shores Resort &amp; Sanctuary</strong></span>
+    <span class="meta-item">Faction <strong>Paradise Shores Resort Inc.</strong></span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Party <strong>Celeste Vaux · Anton Lev · Dr. Sable Okoye</strong></span>
+    <span class="meta-item">Party <strong>Magnus Lux · Anthony Cook · Keisha Bourne</strong></span>
   </div>
   <div class="card-desc">
     <h3>Description</h3>
-    <div class="desc-summary">A five-star luxury resort and living zoo on a tropical island. You're not fighting for survival — you're fighting for five-star reviews. The guests never see anything unpleasant.</div>
+    <div class="desc-summary">A five-star luxury resort and living zoo on a tropical island. You are not fighting for survival — you are fighting for five-star reviews, full occupancy, and the preservation of a secret that would end everything if it ever reached a guest.</div>
     <div class="desc-section">
       <span class="desc-label">Situation</span>
-      <p>Wealthy visitors arrive from across the rim, having heard rumours of the most remarkable destination in the sector. You are the founders of Paradise Shores — a resort colony whose entire economy runs on hospitality, beauty, and the quiet thrill of being somewhere extraordinary. Combat is a footnote. The work is making people happy. The work of making them happy depends on other work that nobody discusses.</p>
+      <p>Wealthy visitors arrive from across the rim having heard rumours of the most extraordinary destination in the sector. You are the founders of Paradise Shores — a resort whose entire economy runs on hospitality, beauty, and the quiet thrill of being somewhere exceptional. Magnus manages the experience. Anthony feeds the guests better than any restaurant on the planet. Keisha keeps the animals — dozens of species on exhibit along a promenade that winds through the resort's private jungle. The work is making people happy. The work requires resources. In the beginning, the resources are scarce.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Goal &amp; Driving Force</span>
-      <p>Build the most celebrated destination on the rim. The living zoo is the crown jewel: one of every tameable species on the planet, exhibited along a promenade that winds through the resort grounds. The win condition is not survival. It is legacy — and the preservation of a very particular public image.</p>
+      <p>Build the most celebrated destination on the rim. The living zoo is the crown jewel — one of every tameable species on the planet, exhibited along a promenade that winds through the grounds while guests sip imported wine and take photographs. The win condition is not survival. It is legacy: a place people travel across the sector to experience, managed by people who built something remarkable out of almost nothing, and sustained it despite everything the early years demanded of them.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Terrain &amp; Ideology</span>
-      <p>Tropical island or coastal tile with river access on two sides. Flat, fertile land with jungle edge for animal capture. Nature worship with hospitality as sacred precept. Animal care venerated. All public-facing staff are warm, presentable, and proud. The island is beautiful. Everything is as it appears to be, in all the places guests are permitted to go.</p>
+      <p>Tropical island or coastal tile with jungle edge for animal capture and flat central land for construction. Nature worship with hospitality as sacred practice. Every guest-facing space is beautiful and warm. The island is exactly as good as it looks in all the places guests are permitted to go. Ideology precept: hospitality as moral duty, guest happiness as the highest measure of success, discretion as a professional virtue. What happens in the back of house stays in the back of house.</p>
     </div>
     <div class="twist-box">
-      <strong>The Twist — Below Decks</strong>
-      The resort's immaculate service runs on an enslaved workforce kept in service quarters below the main buildings — never visible to guests, never on the promenade. Using Ideology DLC's slavery precept, these workers maintain the kitchens, groundskeeping, and animal care infrastructure. Guests leave five-star reviews praising the exceptional staff. Celeste manages the arrangement through a contractor she has never met in person. Anton refuses to go below. Dr. Okoye knows, and it is the one thing on this island she cannot make peace with.
+      <strong>Optional Twist — The Merchant's Offer</strong>
+      Early campaign, when funds are genuinely tight and the resort is one bad season from insolvency, a shady caravan merchant arrives with an unusual offer. He has workers available at a price that is suspiciously, obviously too low. He is not subtle about what kind of workers these are.
+      <br><br>
+      The question becomes the campaign's moral centre: <em>Do you take the offer — cutting your labour costs overnight, saving the resort, and letting only your most trusted staff know the truth? Or do you refuse — accepting the financial risk, the longer road, the real possibility that Paradise Shores never reaches its potential?</em> Both paths are fully playable. The first is faster and darker. The second is harder and cleaner. Only your inner circle will ever know which choice you made. The guests will never ask.
     </div>
     <div class="desc-section">
       <span class="desc-label">Starting Party</span>
       <div class="party-grid">
         <div class="party-member">
-          <div class="party-name">Celeste Vaux</div>
-          <div class="party-role">Director · Social / Art</div>
-          <div class="party-note">Brilliant manager. Specific moral blind spots. The resort runs because of her. She knows this.</div>
+          <div class="party-name">Magnus Lux</div>
+          <div class="party-role">Resort Manager · Social / Art</div>
+          <div class="party-note">Born for hospitality. Instinctively knows what every guest needs before they ask for it. Has very specific moral blind spots that become relevant early in the campaign.</div>
         </div>
         <div class="party-member">
-          <div class="party-name">Anton Lev</div>
-          <div class="party-role">Head Chef · Cooking / Social</div>
-          <div class="party-note">Cooks for pure love of craft. Does not ask questions about supply chains. Does not go below.</div>
+          <div class="party-name">Anthony Cook</div>
+          <div class="party-role">Head Chef · Cooking / Plants</div>
+          <div class="party-note">Cooks with a focus and joy that makes guests genuinely emotional. Does not ask questions about supply chains or staffing decisions. Concentrates on the food. The food is extraordinary.</div>
         </div>
         <div class="party-member">
-          <div class="party-name">Dr. Sable Okoye</div>
+          <div class="party-name">Keisha Bourne</div>
           <div class="party-role">Zoo Curator · Animals / Medicine</div>
-          <div class="party-note">The resort was her idea. She regrets what it became. She stays for the animals. It is not enough of a reason and she knows it.</div>
+          <div class="party-note">The resort was her idea — the zoo, the promenade, the experience of something genuinely wild behind clean glass. She is aware of what the early compromise cost. She stays for the animals. It is almost enough of a reason.</div>
         </div>
       </div>
     </div>
@@ -217,32 +248,32 @@
   <div class="card-timeline">
     <h3>Campaign Arc</h3>
     <ul class="timeline-list">
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Opening Season</span><span class="arc-body">Build the first guest villas and garden paths. The first visitors are simple traders — but word spreads faster than expected.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Below Decks</span><span class="arc-body">The enslaved workforce arrives, quietly. The service corridors are built beneath the promenade. The reviews improve immediately.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Amenities &amp; Zoo</span><span class="arc-body">Pool, restaurant, spa. First exotic captures. Enclosures along the promenade. A warg behind glass draws a crowd. Donations flow from impressed guests.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>VIP Season</span><span class="arc-body">Faction leaders begin arriving. Diplomatic relationships form through hospitality. The security team handles two incidents involving the workforce. No guests are alarmed.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Legend</span><span class="arc-body">Paradise Shores is featured in traveller accounts across the rim. The secret stays buried. Dr. Okoye tends the animals and does not speak about the rest.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>Opening Season</span><span class="arc-body">First guest villas and garden paths built. The initial visitors are simple traders — but Magnus handles them like dignitaries and word spreads faster than expected. Anthony opens a small restaurant. Keisha begins capturing the first animals for the exhibit.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Merchant</span><span class="arc-body">Funds run tighter than projected. The shady caravan merchant arrives. The offer is on the table. Magnus, Anthony, and Keisha meet after hours. Whatever is decided, only the three of them will ever know — and the weight of that decision will be felt differently by each of them from this point forward.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>Amenities &amp; The Zoo</span><span class="arc-body">Pool, full restaurant, spa facilities. The first exotic species go on exhibit — a warg behind glass draws a genuine crowd. Donations and premium stays become the primary income stream. The resort is becoming something remarkable.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>VIP Season</span><span class="arc-body">Faction leaders begin arriving. Diplomatic relationships form through hospitality — people who would never meet formally find themselves at the same dinner table. Paradise Shores becomes neutral ground. The security team handles occasional incidents quietly. No guest has ever witnessed anything unpleasant.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Legend</span><span class="arc-body">Paradise Shores is mentioned in traveller accounts across the rim. Ten nobles have visited. The zoo is complete. The review score has never dropped below exceptional. Whatever the three founders decided in that early meeting remains between them, folded into the foundation of everything that came after.</span></li>
     </ul>
   </div>
   <div class="victory-section">
     <div class="vs-label">Victory Conditions</div>
     <div class="vtier-row">
       <div class="vtier">
-        <div class="vtier-tier">I · Small Victory</div>
-        <p class="vtier-text">10 guests hosted, 5,000 silver in hospitality income, first animal species exhibited. The resort is open and profitable.</p>
+        <div class="vtier-tier">I · Milestone — Open for Business</div>
+        <p class="vtier-text">Earn 5,000 silver and host 20 guests. The resort is open, operational, and turning a profit. The merchant's visit has been decided. The three founders are still working.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">II · Medium Victory</div>
-        <p class="vtier-text">20+ rooms, zoo with 10 species, 30,000 silver total, at least one faction leader hosted. The resort is a destination.</p>
+        <div class="vtier-tier">II · Milestone — Destination Resort</div>
+        <p class="vtier-text">Earn 30,000 silver. A restaurant and pool operational and drawing guests. First exotic animals on exhibit. Word of Paradise Shores has reached faction capitals.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">III · Long Victory</div>
-        <p class="vtier-text">Every tameable species exhibited. 75,000 silver total. Every major faction has sent at least one VIP guest. Paradise Shores is legendary.</p>
+        <div class="vtier-tier">III · Milestone — The Experience</div>
+        <p class="vtier-text">Earn 100,000 silver. Full animal exhibit with multiple species. 100 guests hosted. At least three faction leaders have visited. Paradise Shores is a genuine destination on the rim map.</p>
       </div>
     </div>
     <div class="vtier vtier-ult">
-      <div class="vtier-tier">★ · Ultimate — Five Stars, Sealed Files</div>
-      <p class="vtier-text">100,000 silver total income. All tameable species exhibited, maximum guest happiness sustained for one full year. The workforce is never discovered — zero public incidents, zero guest complaints, zero investigative visits. A glowing profile published rim-wide mentions nothing of the service corridors. The owner retires to the best villa and watches the sunset. The reviews remain exceptional. Some things are maintained by things no one asks about.</p>
+      <div class="vtier-tier">★ · Victory — Legendary Luxury</div>
+      <p class="vtier-text">Earn 250,000 silver. Offer legendary luxury — the finest food, the most complete zoo, the most beautiful grounds on the rim. Host ten nobles. Every major faction has sent at least one VIP. The review record is immaculate. The early decision is buried so deep in the resort's history that the founders themselves rarely think about it anymore. Magnus watches the sunset from the best villa. Anthony's menu has a waiting list. Keisha tends the animals in the morning before the guests wake up, and this is the part of the day she loves best.</p>
     </div>
   </div>
   <div class="card-mods">
@@ -255,7 +286,7 @@
     <span class="footer-label">Tags</span>
     <span class="tag" style="color:#28b898;border-color:rgba(40,184,152,.4)">Relaxed Pace</span>
     <span class="tag" style="color:#28b898;border-color:rgba(40,184,152,.4)">Builder Focus</span>
-    <span class="tag" style="color:#28b898;border-color:rgba(40,184,152,.4)">Hidden Darkness</span>
+    <span class="tag" style="color:#28b898;border-color:rgba(40,184,152,.4)">Moral Choice</span>
     <span class="tag" style="color:#28b898;border-color:rgba(40,184,152,.4)">Best Vibes</span>
   </div>
   <div class="card-yt">
@@ -272,7 +303,7 @@
     <div class="card-title-block">
       <div class="card-number">Campaign 03</div>
       <div class="card-title">Vital Peak Hospital</div>
-      <div class="card-subtitle">Last resort. Extraordinary results. Discretion absolute. Rates upon request.</div>
+      <div class="card-subtitle">A glitterworld hospital high in the mountains. Odd, but the results are undeniable. As is the price.</div>
     </div>
     <div class="card-stats">
       <div class="stat-block"><span class="stat-label">Difficulty</span><div class="stat-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div></div></div>
@@ -284,46 +315,49 @@
   <div class="card-meta">
     <span class="align-badge align-evil">✖ Evil</span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Faction <strong>Vital Peak Medical Foundation</strong></span>
+    <span class="meta-item">Faction <strong>Vital Medicine Corp.</strong></span>
     <span class="meta-dot">·</span>
-    <span class="meta-item">Party <strong>Dr. Elara Sable · Dr. Piers Vann · The Administrator</strong></span>
+    <span class="meta-item">Party <strong>Dr. Marcus Wolf · Dr. James March · Stella Clover</strong></span>
   </div>
   <div class="card-desc">
     <h3>Description</h3>
-    <div class="desc-summary">A flawless private hospital in a remote mountain. Immaculate reputation. Perfect survival rate. The donor ward is not on the public floor plan.</div>
+    <div class="desc-summary">A flawless private hospital carved into a remote mountain. Immaculate reputation. Perfect patient survival rate. The donor ward is not on the public floor plan.</div>
     <div class="desc-section">
       <span class="desc-label">Situation</span>
-      <p>Vital Peak accepts cases no other institution will touch. Its white corridors are spotless, its surgical suites world-class. Wealthy patients arrive from across the rim — nobles, faction leaders, magnates — carried in on stretchers having been turned away everywhere else. They leave, months later, recovered and grateful. They do not ask how. The staff do not offer to explain.</p>
+      <p>Vital Peak accepts cases no other institution will touch. Its white corridors are spotless, its surgical suites world-class, its staff impeccably qualified. Wealthy patients arrive from across the rim — nobles, faction leaders, magnates — carried in on stretchers having been turned away everywhere else. They leave, weeks later, recovered and deeply grateful. They do not ask how. The staff do not offer to explain.</p>
+      <p>Dr. Wolf founded the hospital on a simple belief: that the best medicine on the rim should be available to those who need it most — or at least, to those who can afford it. The surgical results are genuine. The reputation is earned. The organ supply chain is managed by Stella Clover, who handles it as a logistics problem and has never once called it anything else.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Goal &amp; Driving Force</span>
-      <p>A perfect public record: every patient who walked through the front door has walked out alive. The private record — sealed, encrypted — tells a different story about how that outcome was achieved. The driving force is Dr. Sable's genuine belief that she is the best surgeon on the rim, that her patients deserve to live, and that the mathematics of organ supply are simply a problem to be solved like any other.</p>
+      <p>A perfect public record: every patient admitted to Vital Peak walks out alive. The private record — sealed, encrypted, accessible only to Dr. Wolf — tells a different story about how that outcome was achieved. The driving force is Dr. Wolf's genuine belief that he is the best surgeon available, that his patients deserve to live, and that the mathematics of organ supply are simply a problem to be solved like any other. Dr. March operates without asking questions he doesn't want answered. Stella answers every question she is asked with complete honesty, in terms that make the answers sound like quarterly inventory.</p>
     </div>
     <div class="desc-section">
       <span class="desc-label">Terrain &amp; Ideology</span>
-      <p>Mountain tile, single valley entrance, hospital carved into rock: white stone corridors in front, surgical suites in the middle, donor ward underground at the rear. The Hippocratic Revision as ideology: medicine venerated, organ harvesting morally normalised via Ideology precept, strict hierarchy with Dr. Sable as final authority. The colony believes it is doing the most good possible. The math requires donors. The ideology resolves the discomfort.</p>
+      <p>Mountain tile, single valley entrance for natural defensibility, hospital carved into the rock face: white stone public corridors in front, surgical suites at mid-level, donor ward underground at the rear — not on any public document. Ideology: the Hippocratic Revision. Medicine is venerated above all. Organ harvesting is morally normalised via Ideology precept, framed as resource allocation rather than crime. The colony believes it is doing the most good possible. The math requires donors. The ideology resolves the discomfort. Everyone sleeps well. They have always slept well.</p>
     </div>
     <div class="twist-box">
       <strong>The Twist — The Perfect Record</strong>
-      The hospital genuinely saves its patients. The survival rate is real. The horrifying part is that the organ trade sustaining this record is also real. Donors arrive via ambushed caravans and purchased prisoners. They leave via the incinerator, documented as standard medical waste. The public record is flawless. You are simultaneously the best hospital on the rim and among the worst people on it. Both things are permanently, equally true.
+      The hospital genuinely saves its patients. The survival rate is real. The extraordinary part — the part that makes Vital Peak the subject of quiet admiration across the rim's medical community — is that the record is completely, verifiably true. Zero patient deaths. Extraordinary outcomes for cases that were medically hopeless before admission.
+      <br><br>
+      The horrifying part is that the organ supply sustaining this record is equally real. Donors arrive via procurement channels managed by Stella with the same professional detachment she brings to all logistics. They leave through the incinerator, documented as standard medical waste on the same form used for surgical dressings. You are simultaneously the best hospital on the rim and among the worst people on it. Both things are permanently, equally, unarguably true.
     </div>
     <div class="desc-section">
       <span class="desc-label">Starting Party</span>
       <div class="party-grid">
         <div class="party-member">
-          <div class="party-name">Dr. Elara Sable</div>
-          <div class="party-role">Chief Surgeon · Medicine / Intellectual</div>
-          <div class="party-note">The best surgeon on the rim. Knows what the hospital does. Believes it is justified by outcomes.</div>
+          <div class="party-name">Dr. Marcus Wolf</div>
+          <div class="party-role">Head Doctor · Medicine / Intellectual</div>
+          <div class="party-note">The finest surgeon on the rim. Founded Vital Peak because no existing institution would give him the resources he needed. Knows exactly what the hospital does and believes it is justified by outcomes, every single time.</div>
         </div>
         <div class="party-member">
-          <div class="party-name">Dr. Piers Vann</div>
-          <div class="party-role">Anaesthesiologist · Medicine / Crafting</div>
-          <div class="party-note">Has not asked certain questions. Is very good at his job. Intends to remain very good at his job.</div>
+          <div class="party-name">Dr. James March</div>
+          <div class="party-role">Specialist Doctor · Medicine / Construction</div>
+          <div class="party-note">Designed the surgical suites and the mountain infrastructure personally. Has not asked certain questions about the lower levels. Is very good at his job and intends to remain very good at his job.</div>
         </div>
         <div class="party-member">
-          <div class="party-name">The Administrator</div>
-          <div class="party-role">Operations · Social / Crafting</div>
-          <div class="party-note">Handles procurement, logistics, and the parts of the business nobody discusses over dinner.</div>
+          <div class="party-name">Stella Clover</div>
+          <div class="party-role">Secretary · Social / Crafting</div>
+          <div class="party-note">Manages patient intake, billing, correspondence, and procurement with equal and undifferentiated professionalism. Has never once used the word that describes what she procures. Uses "resource acquisition" and means it.</div>
         </div>
       </div>
     </div>
@@ -331,32 +365,32 @@
   <div class="card-timeline">
     <h3>Campaign Arc</h3>
     <ul class="timeline-list">
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Grand Opening</span><span class="arc-body">The clinic opens with modest rooms and legitimate patients only. Word must reach the right people before the real work can begin.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>First Referral</span><span class="arc-body">A noble turned away everywhere else arrives. A donor is sourced. The operation succeeds. The family pays. And pays.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Waiting List</span><span class="arc-body">Word spreads in whispers. A second wing is built — private suites, garden views. The donor ward descends below ground.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>Acquisition</span><span class="arc-body">Outreach teams operate quietly: ambushed caravans, isolated travellers, taken only the healthy. Professionally. No witnesses.</span></li>
-      <li><span class="arc-title"><span class="arc-icon">▶</span>The Perfect Record</span><span class="arc-body">50 operations. Zero patient deaths. Immaculate books. Dr. Sable toasts the staff with aged wine, one floor above the donor ward. Nobody looks down.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>Grand Opening</span><span class="arc-body">The clinic opens with modest rooms and fully legitimate patients. Dr. Wolf operates on straightforward cases. Dr. March finishes the lower corridor. Stella files the first intake forms. Word must reach the right people before the real work begins — but it reaches them faster than expected.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>First Referral</span><span class="arc-body">A noble, turned away at every reputable facility, arrives in critical condition. Dr. Wolf reviews the case. Stella handles procurement within 48 hours. The operation is a success. The family pays without negotiating. The amount is not discussed publicly, by mutual agreement.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Waiting List</span><span class="arc-body">Word moves through the right circles. A second wing is commissioned — private suites, mountain views, exceptional service. The donor ward descends to the third sublevel. The public floor plan is updated. The third sublevel is not on it.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Network</span><span class="arc-body">Stella's procurement operation scales. Outreach handled professionally, no witnesses, no patterns that invite investigation. The public record continues to be immaculate. Dr. March has stopped asking about supply lead times. He finds he is sleeping better.</span></li>
+      <li><span class="arc-title"><span class="arc-icon">▶</span>The Perfect Record</span><span class="arc-body">The centenary patient is discharged in good health. Zero deaths. Immaculate public books. Dr. Wolf addresses the staff with a brief prepared speech. He thanks everyone for their commitment to excellence in medicine. He is entirely sincere. Nobody looks at the floor.</span></li>
     </ul>
   </div>
   <div class="victory-section">
     <div class="vs-label">Victory Conditions</div>
     <div class="vtier-row">
       <div class="vtier">
-        <div class="vtier-tier">I · Small Victory</div>
-        <p class="vtier-text">Hospital operational. 10 patients treated with zero public deaths. First donor sourced. The institution is real and profitable.</p>
+        <div class="vtier-tier">I · Milestone — First Results</div>
+        <p class="vtier-text">Earn 10,000 silver. Cure 10 patients with zero patient deaths. The hospital is operational, profitable, and the record is intact. Vital Peak is a name people are beginning to know.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">II · Medium Victory</div>
-        <p class="vtier-text">50 patients treated, organ trade as primary income, every major faction has sent at least one patient. The network is established and self-sustaining.</p>
+        <div class="vtier-tier">II · Milestone — Established Institution</div>
+        <p class="vtier-text">Earn 100,000 silver. Cure 25 patients. Zero deaths. At least two faction leaders treated successfully. The network is self-sustaining. The lower levels are fully operational and undiscovered.</p>
       </div>
       <div class="vtier">
-        <div class="vtier-tier">III · Long Victory</div>
-        <p class="vtier-text">150 patients, 0 public deaths, 300,000 silver total revenue. Every faction owes Vital Peak a debt. No investigation has ever been completed.</p>
+        <div class="vtier-tier">III · Milestone — The Rim's Best</div>
+        <p class="vtier-text">Earn 300,000 silver. Cure 50 patients. Zero deaths. Every major faction has sent at least one patient. Vital Peak is acknowledged — quietly, by people who know — as the finest medical facility available anywhere.</p>
       </div>
     </div>
     <div class="vtier vtier-ult">
-      <div class="vtier-tier">★ · Ultimate — The Untouchable</div>
-      <p class="vtier-text">200 patients, 0 public deaths, 500,000 silver total, every major faction permanently allied through gratitude or debt. The public record is spotless. The private record is sealed. The incinerator is new. The Chief Surgeon's reputation is beyond reproach — earned with extraordinary skill and extraordinary crime, in equal measure, for equal purpose. She has earned it. The staff sleep well. They have always slept well.</p>
+      <div class="vtier-tier">★ · Victory — The Untouchable Record</div>
+      <p class="vtier-text">Earn 1,000,000 silver. Cure 100 patients. Zero patient deaths — not one, across the entire history of the hospital. Every major faction permanently allied through gratitude, debt, or the specific kind of loyalty that comes from knowing someone saved a life that no one else could save. The public record is beyond question. The private record is sealed. The incinerator is new. Dr. Wolf's reputation is the finest in the sector — earned with extraordinary surgical skill and extraordinary moral compromise, in equal measure, for equal purpose. He has no regrets. He has never had regrets. The staff sleep very well indeed.</p>
     </div>
   </div>
   <div class="card-mods">
@@ -392,10 +426,10 @@
     <div class="th-desc">Steel, stone, and the long arc of civilisation. Four campaigns where technology stopped and the old ways are the only ways.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-04').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(212,160,48,.5);color:#d4a030"><span>🏰</span>Kingdom</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-05').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(192,120,48,.5);color:#c07830"><span>⛏️</span>Keep</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-06').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(144,152,200,.5);color:#9098c8"><span>✨</span>Spire</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-16').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(72,192,56,.5);color:#48c038"><span>🏹</span>Accord</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-04')" style="border-color:rgba(212,160,48,.5);color:#d4a030"><span>🏰</span>Kingdom</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-05')" style="border-color:rgba(192,120,48,.5);color:#c07830"><span>⛏️</span>Keep</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-06')" style="border-color:rgba(144,152,200,.5);color:#9098c8"><span>✨</span>Spire</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-16')" style="border-color:rgba(72,192,56,.5);color:#48c038"><span>🏹</span>Accord</button>
   </div>
 </div>
 
@@ -876,9 +910,9 @@
     <div class="th-desc">The world already ended. What you do with the wreckage defines who you are.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-07').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(136,176,56,.5);color:#88b038"><span>☢️</span>Enclave</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-08').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(200,176,32,.5);color:#c8b020"><span>💀</span>Dead World</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-09').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(48,136,104,.5);color:#308868"><span>📡</span>Signal</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-07')" style="border-color:rgba(136,176,56,.5);color:#88b038"><span>☢️</span>Enclave</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-08')" style="border-color:rgba(200,176,32,.5);color:#c8b020"><span>💀</span>Dead World</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-09')" style="border-color:rgba(48,136,104,.5);color:#308868"><span>📡</span>Signal</button>
   </div>
 </div>
 
@@ -1238,9 +1272,9 @@
     <div class="th-desc">Power, ideology, and the stars. Three factions who want to leave this planet — but disagree on who gets to come along.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-10').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(56,112,208,.5);color:#3870d0"><span>🧬</span>Ascendancy</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-11').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(192,40,72,.5);color:#c02848"><span>🏴‍☠️</span>Syndicate</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-12').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(48,168,200,.5);color:#30a8c8"><span>🤖</span>Machine God</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-10')" style="border-color:rgba(56,112,208,.5);color:#3870d0"><span>🧬</span>Ascendancy</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-11')" style="border-color:rgba(192,40,72,.5);color:#c02848"><span>🏴‍☠️</span>Syndicate</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-12')" style="border-color:rgba(48,168,200,.5);color:#30a8c8"><span>🤖</span>Machine God</button>
   </div>
 </div>
 
@@ -1588,9 +1622,9 @@
     <div class="th-desc">Three campaigns about what happens when the darkness wins — or when you were the darkness all along.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-13').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(144,72,192,.5);color:#9048c0"><span>💀</span>Great Tomb</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-14').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(56,56,160,.5);color:#3838a0"><span>👁️</span>Protocol</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-15').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(176,32,64,.5);color:#b02040"><span>🕯️</span>Pale Heaven</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-13')" style="border-color:rgba(144,72,192,.5);color:#9048c0"><span>💀</span>Great Tomb</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-14')" style="border-color:rgba(56,56,160,.5);color:#3838a0"><span>👁️</span>Protocol</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-15')" style="border-color:rgba(176,32,64,.5);color:#b02040"><span>🕯️</span>Pale Heaven</button>
   </div>
 </div>
 
@@ -1952,9 +1986,9 @@
     <div class="th-desc">Three campaigns about industry, ruins, and the things left behind when civilisations collapse. Extraction → Legacy → Restoration.</div>
   </div>
   <div class="th-jumps">
-    <button class="th-jump" onclick="document.getElementById('camp-c-17').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(200,120,40,.5);color:#c87828"><span>⛏️</span>Vanthorpe</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-18').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(128,128,72,.5);color:#808048"><span>🎖️</span>Standing Order</button>
-    <button class="th-jump" onclick="document.getElementById('camp-c-19').scrollIntoView({behavior:'smooth',block:'start'})" style="border-color:rgba(80,168,64,.5);color:#50a840"><span>🔧</span>Reclamation</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-17')" style="border-color:rgba(200,120,40,.5);color:#c87828"><span>⛏️</span>Vanthorpe</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-18')" style="border-color:rgba(128,128,72,.5);color:#808048"><span>🎖️</span>Standing Order</button>
+    <button class="th-jump" onclick="scrollToCard('camp-c-19')" style="border-color:rgba(80,168,64,.5);color:#50a840"><span>🔧</span>Reclamation</button>
   </div>
 </div>
 
@@ -2573,68 +2607,188 @@
 
   /* ─── Navigation Tabs ───────────────────────────── */
 
-  .tab-bar {
-    position:sticky;
-    top:0;
-    z-index:50;
-    display:flex;
-    gap:0;
-    background:rgba(13,13,15,.96);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-    padding:0 32px;
-    overflow-x:auto;
-    scrollbar-width:none;
+  /* ── Top nav bar ── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    height: 52px;
+    background: rgba(13,13,15,.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
 
-  .tab-bar::-webkit-scrollbar {
-    display:none;
+  .hamburger {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color .2s;
+  }
+
+  .hamburger:hover {
+    border-color: var(--gold-dim);
+  }
+
+  .hamburger span {
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: var(--text-dim);
+    transition: background .2s;
+  }
+
+  .hamburger:hover span {
+    background: var(--text);
+  }
+
+  .nav-current {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-cur-icon {
+    font-size: 14px;
+  }
+
+  /* ── Sidebar overlay ── */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(2px);
+    z-index: 200;
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    background: #0f0f14;
+    border-right: 1px solid var(--border);
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform .28s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .sidebar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: .08em;
+  }
+
+  .sidebar-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 2px;
+    transition: color .15s;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .sidebar-close:hover {
+    color: var(--text);
+  }
+
+  .sidebar-section {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 20px 20px 8px;
+    opacity: .6;
   }
 
   .tab-btn {
-    background:none;
-    border:none;
-    border-bottom:2px solid transparent;
-    padding:14px 18px;
-    cursor:pointer;
-    color:var(--text-dim);
-    font-family:'Share Tech Mono',monospace;
-    font-size:10px;
-    letter-spacing:.15em;
-    text-transform:uppercase;
-    transition:color .2s,border-color .2s;
-    margin-bottom:-1px;
-    white-space:nowrap;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    flex-shrink:0;
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    padding: 11px 20px;
+    cursor: pointer;
+    color: var(--text-dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: color .15s, background .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
   }
 
   .tab-btn:hover {
-    color:var(--text);
+    color: var(--text);
+    background: rgba(255,255,255,.03);
   }
 
   .tab-btn .ti {
-    font-size:15px;
-  }
-
-  .tab-sep {
-    width:1px;
-    background:var(--border);
-    margin:10px 8px;
-    flex-shrink:0;
+    font-size: 16px;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
   }
 
   .tab-panel {
-    display:none;
-    max-width:1100px;
-    margin:0 auto;
-    padding:48px 40px 80px;
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
   }
 
   .tab-panel.active {
-    display:block;
+    display: block;
   }
 
 
@@ -3415,16 +3569,6 @@
     .ref-grid,.rec-grid {
       grid-template-columns:1fr;
     }
-
-    .tab-bar {
-      padding:0 12px;
-    }
-
-    .tab-btn {
-      padding:12px 10px;
-      font-size:9px;
-      letter-spacing:.1em;
-    }
   }
 
 
@@ -4179,32 +4323,38 @@
 
   .tab-t1.active {
     color:#5aaa70 !important;
-    border-bottom-color:#5aaa70 !important;
+    border-left-color:#5aaa70 !important;
+    background: rgba(255,255,255,.03);
   }
 
   .tab-t2.active {
     color:#c9a84c !important;
-    border-bottom-color:#c9a84c !important;
+    border-left-color:#c9a84c !important;
+    background: rgba(255,255,255,.03);
   }
 
   .tab-t3.active {
     color:#98b020 !important;
-    border-bottom-color:#98b020 !important;
+    border-left-color:#98b020 !important;
+    background: rgba(255,255,255,.03);
   }
 
   .tab-t4.active {
     color:#4878c8 !important;
-    border-bottom-color:#4878c8 !important;
+    border-left-color:#4878c8 !important;
+    background: rgba(255,255,255,.03);
   }
 
   .tab-t5.active {
     color:#6848a0 !important;
-    border-bottom-color:#6848a0 !important;
+    border-left-color:#6848a0 !important;
+    background: rgba(255,255,255,.03);
   }
 
   .tab-t6.active {
     color:#b07830 !important;
-    border-bottom-color:#b07830 !important;
+    border-left-color:#b07830 !important;
+    background: rgba(255,255,255,.03);
   }
 </style>
 
@@ -4212,15 +4362,51 @@
      SCRIPTS
 ═══════════════════════════════════════════════════════════ -->
 <script>
-  document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.panel).classList.add('active');
-    window.scrollTo(0,0);
+  function scrollToCard(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.querySelector('.nav-bar').offsetHeight;
+    const top  = el.getBoundingClientRect().top + window.scrollY - navH - 12;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  const sidebar  = document.getElementById('sidebar');
+  const overlay  = document.getElementById('sidebarOverlay');
+  const toggle   = document.getElementById('menuToggle');
+  const closeBtn = document.getElementById('sidebarClose');
+  const navCur   = document.getElementById('navCurrent');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', openSidebar);
+  closeBtn.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.panel).classList.add('active');
+      // Update breadcrumb
+      const icon  = btn.dataset.icon  || btn.querySelector('.ti')?.textContent || '';
+      const label = btn.dataset.label || btn.textContent.trim();
+      navCur.innerHTML = '<span class="nav-cur-icon">' + icon + '</span>' + label;
+      closeSidebar();
+      window.scrollTo(0, 0);
+    });
   });
-});
 </script>
 
 </html>
